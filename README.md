@@ -1,125 +1,363 @@
 # Reclaim — Smart Lost & Found System
 
-A responsive, privacy-first **Smart Lost & Found** web application built for the **LVI Holdings IT Internship** technical assignment. It helps people report lost and found belongings, search smartly, discover likely matches automatically **without any external AI APIs**, and mark items as recovered — with all data persisted in browser `localStorage`.
+A responsive, privacy-conscious **Smart Lost & Found** web application developed for the **LVI Holdings IT Internship Technical Assignment**.
 
-> **Live Demo:** https://pavans-07.github.io/Smart-Lost-Found/ *(enable GitHub Pages → Source: GitHub Actions, or import on Vercel/Netlify)*
-> **GitHub Repo:** https://github.com/PAVANS-07/Smart-Lost-Found
+Reclaim helps users report lost and found belongings, discover potential matches automatically, search using intelligent filters, and mark items as recovered. It features a custom-built matching engine that works entirely in JavaScript without relying on external AI APIs or backend services.
+
+**Live Demo:** https://smart-lost-found-ten.vercel.app/  
+**GitHub Repository:** https://github.com/PAVANS-07/Smart-Lost-Found
 
 ---
 
 ## Key Features
 
-- **Report Lost & Found Items** — Add items with title, description, category, color, brand, date, location (with quick campus chips), contact details, and drag-and-drop image upload. Uploaded photos are automatically resized & compressed via HTML5 `<canvas>` so they fit cleanly in `localStorage`.
-- **Live Match Preview While Typing** — As a user types a new lost or found report, the form immediately checks existing reports and highlights potential matches before submission.
-- **Smart Search & Filters** — Full-text **synonym-aware search** (searching `airpods` also surfaces `Lost black Apple earbuds`!), status pills (`All`, `Lost`, `Found`, `Recovered`), category & color filters, and sorting (`Newest`, `Oldest`, `Highest match %`).
-- **Suggested Matches (Match Radar)** — Automatically pairs open lost and found items, displays animated SVG **match percentage rings**, highlights matched keywords, flags color conflicts, includes an adjustable confidence slider, and provides an expandable **6-factor score breakdown**.
-- **Interactive Match Lab** — A dedicated playground pre-loaded with the assignment challenge (`"Lost black Apple earbuds"` ↔ `"Found black AirPods near the cafeteria"`) where anyone can test custom phrases live and inspect every scoring factor.
-- **Mark as Recovered & Confirm Reunion** — Mark individual items as recovered with an optional note, or confirm a matched pair together from the Matches tab (linking both items). Supports reopening items and **Undo** toasts.
-- **Browser Local Storage Utilities** — Versioned `localStorage` persistence with quota-error protection, plus JSON Backup Export, JSON Import, Restore Demo Data, and Clear All.
-- **Creative UI/UX** — Warm editorial design system, responsive mobile-first layout, optional **Dark Mode**, accessible keyboard navigation (`Escape` closes modals, ARIA labels, semantic HTML), and crisp offline-ready SVG illustrations.
-- **Basic SEO Optimisation** — Semantic HTML5, meta description/keywords/robots/theme-color, Open Graph & Twitter Card tags, JSON-LD `WebApplication` schema, custom SVG favicon, `robots.txt`, and `sitemap.xml`.
+### 1. Lost & Found Item Reporting
+- Report lost and found belongings with detailed information.
+- Add title, description, category, color, brand, date, location, and contact details.
+- Upload images using drag-and-drop functionality.
+- Automatically resize and compress uploaded images using HTML5 Canvas.
+- Quick location selection through predefined campus location chips.
+
+### 2. Intelligent Matching Engine
+- Automatically identifies potential matches between lost and found reports.
+- Displays live match suggestions while users fill out the reporting form.
+- Uses synonym mapping, keyword similarity, color matching, category alignment, location proximity, and date comparison.
+- Provides explainable match scores with a detailed six-factor breakdown.
+- Highlights matched keywords and potential color conflicts.
+
+### 3. Smart Search & Filtering
+- Full-text search with synonym awareness.
+- Searching for `AirPods` can also identify reports mentioning `Apple earbuds`.
+- Filter reports by:
+  - All
+  - Lost
+  - Found
+  - Recovered
+- Additional filters for categories and colors.
+- Sort items by newest, oldest, and highest match percentage.
+
+### 4. Match Radar
+- Automatically pairs open lost and found reports.
+- Displays animated SVG match percentage indicators.
+- Includes adjustable confidence thresholds.
+- Provides detailed scoring explanations.
+- Highlights potential matches and conflicting information.
+
+### 5. Recovery Board (Kanban)
+- 4-column visual pipeline covering **Lost (Open)**, **Found (Open)**, **Match Suggested**, and **Recovered**.
+- Drag any open item directly into **Recovered** using the HTML5 Drag & Drop API.
+- One-click **Recover** and **Reopen** actions on every card.
+
+### 6. Recovery Management
+- Mark individual items as recovered.
+- Confirm matching lost and found pairs together.
+- Add optional recovery notes.
+- Reopen previously recovered reports.
+- Includes undo functionality through notification toasts.
+
+### 7. Local Data Management
+- Browser-based persistence using `localStorage`.
+- Versioned data storage.
+- Protection against storage quota errors.
+- Export reports as JSON backups.
+- Import previously exported JSON data.
+- Restore demonstration data.
+- Clear all stored data.
+
+### 8. UI/UX & Accessibility
+- Modern, responsive, mobile-first **Magic Bento** interface with monochrome white glow.
+- Dark and light modes.
+- 12 real local product photos stored in `public/images/`.
+- Keyboard navigation support.
+- Semantic HTML and ARIA labels.
+- Accessible modal interactions.
+- Custom SVG icons and confidence rings.
+
+### 9. SEO Optimization
+- Semantic HTML5 structure.
+- Meta descriptions and keywords.
+- Open Graph and Twitter Card metadata.
+- JSON-LD WebApplication structured data.
+- Custom SVG favicon.
+- `robots.txt` and `sitemap.xml`.
 
 ---
 
-## How the Matching Logic Works (Zero External AI APIs)
+## Technology Stack
 
-All matching runs deterministically in JavaScript inside [`src/engine/matcher.js`](src/engine/matcher.js), powered by a small domain knowledge base in [`src/data/knowledgeBase.js`](src/data/knowledgeBase.js).
+| Technology | Purpose |
+|---|---|
+| React.js | Component-based frontend development |
+| JavaScript (ES6+) | Application logic and matching algorithm |
+| HTML5 | Semantic application structure |
+| CSS3 | Responsive styling and animations |
+| HTML5 Canvas | Image resizing and compression |
+| SVG | Icons, illustrations, and match indicators |
+| LocalStorage | Browser-side data persistence |
+| Vite | Development server and build tooling |
+| Git & GitHub | Version control |
+| Vercel | Application deployment |
+
+---
+
+## How the Matching Algorithm Works
+
+Reclaim uses a custom-built, deterministic JavaScript matching engine without external AI APIs.
+
+The matching logic is implemented in:
+
+- `src/engine/matcher.js`
+- `src/data/knowledgeBase.js`
+
+The engine evaluates lost and found reports using six weighted factors.
 
 ### 1. Text Normalization & Tokenization
-Lowercases text, removes punctuation and possessives, strips stop words and report-intent verbs (`lost`, `found`, `near`, `the`, `my`), and applies lightweight plural stemming (`earbuds` → `earbud`, `keys` → `key`).
 
-### 2. Greedy Multi-Word Synonym & Brand Mapping
-Before inspecting individual words, the engine scans for multi-word phrases (longest first) and maps them to **canonical concepts**:
-- `"apple earbuds"` → concept `airpods`, concept `earbuds`, brand `apple`
-- `"airpods"` → concept `airpods`, concept `earbuds`, brand `apple`
-- `"hydro flask"` → concept `bottle`, brand `hydroflask`
-- `"bifold"` / `"cardholder"` → concept `wallet`
+- Converts text to lowercase.
+- Removes punctuation and possessives.
+- Removes common stop words and report-intent words.
+- Applies lightweight plural stemming.
 
-### 3. Six-Factor Weighted Scoring (0–100%)
+Example:
 
-| Factor | Max Points | How It Works |
-| :--- | :---: | :--- |
-| **Synonym & Concept Match** | **40** | Weighted overlap of canonical concepts (specific terms like `airpods` score higher than broad terms like `bag`) plus inferred/explicit brand match bonus. |
-| **Keyword & Typo Similarity** | **15** | Token-level **Levenshtein edit distance** (catches typos like `airpds` or `chargerr`) blended with **Dice character bigram similarity**. |
-| **Color Family** | **15** | Normalizes shades (`matte black`, `charcoal`, `midnight` → `black`). Awards `+15` on match, neutral `+6` if unspecified, small `+4` for close lighting shades, and `-8` penalty for direct conflicts (e.g. `red` vs `black`). |
-| **Category Alignment** | **10** | Exact category (`+10`), related category like `Audio` ↔ `Electronics` (`+7`), or auto-inferred category from detected product keywords (`+8`). |
-| **Location Proximity** | **10** | Exact match (`+10`), substring/token overlap (`+6–8`), or same semantic zone (`Cafeteria` ↔ `Canteen` / `Dining Hall` = `+7`). |
-| **Date Timeline** | **10** | Same day (`+10`), found 1–2 days after lost (`+9`), decaying smoothly over 30 days. Mild tolerance for `-1 day` typos (`+5`). |
+`earbuds` → `earbud`  
+`keys` → `key`
 
-**Guardrail:** Pairs with zero concept, brand, or meaningful keyword overlap are capped at `34%` so two unrelated black items lost on the same day never falsely appear as a strong match.
+### 2. Synonym & Brand Mapping
 
-### Challenge Example Trace
-- **Lost:** `"Lost black Apple earbuds"`
-- **Found:** `"Found black AirPods near the cafeteria"`
-- **Result:** **84% High Match** (raw text only) — both resolve to canonical concepts `{airpods, earbuds}` + brand `apple` (`+40`), keyword/bigram similarity (`+8`), shared color family `black` (`+15`), inferred category `Audio` (`+8`), neutral location (`+3`), and same-day timeline (`+10`). With full metadata in the pre-loaded demo dataset (`Canteen Seating Area` ↔ `Cafeteria`, `+1 day`), it scores **82% High Match**.
+The engine identifies equivalent product names and maps them to canonical concepts.
+
+| Input | Canonical Mapping |
+|---|---|
+| Apple earbuds | AirPods, earbuds, Apple |
+| AirPods | AirPods, earbuds, Apple |
+| Hydro Flask | Bottle, Hydro Flask |
+| Bifold | Wallet |
+| Cardholder | Wallet |
+
+Multi-word phrases are processed before individual words to improve matching accuracy.
+
+### 3. Six-Factor Weighted Scoring
+
+Each potential match receives a score between 0% and 100%.
+
+| Matching Factor | Maximum Points | Description |
+|---|---:|---|
+| Synonym & Concept Match | 40 | Identifies equivalent product names, concepts, and brands. |
+| Keyword & Typo Similarity | 15 | Uses Levenshtein edit distance and Dice character bigram similarity. |
+| Color Family | 15 | Identifies matching shades and penalizes conflicting colors. |
+| Category Alignment | 10 | Compares exact, related, or automatically inferred categories. |
+| Location Proximity | 10 | Compares locations using exact matches, token overlap, and semantic zones. |
+| Date Timeline | 10 | Evaluates the time difference between lost and found reports. |
+| **Total** | **100** | |
+
+### 4. Matching Guardrail
+
+To prevent unrelated items from receiving misleadingly high scores, reports with no meaningful concept, brand, or keyword overlap have their matching score capped at 34%.
+
+This helps reduce false-positive matches.
+
+### 5. Assignment Challenge Example
+
+**Lost Report:** Lost black Apple earbuds
+
+**Found Report:** Found black AirPods near the cafeteria
+
+Both descriptions resolve to related canonical concepts:
+
+- AirPods
+- Earbuds
+- Apple
+- Black
+
+The engine then evaluates keyword similarity, color, category, location, and date information to calculate the final matching percentage (**84% High Match** on raw text, **82% High Match** in the pre-loaded dataset).
+
+---
+
+## Application Screenshots
+
+### Dashboard (Light Mode)
+![Dashboard](screenshots/dashboard.png)
+
+### Lost & Found Items
+![Lost & Found Items](screenshots/lost-and-found-items.png)
+
+### Smart Match Radar
+![Smart Match Radar](screenshots/smart-match-radar.png)
+
+### Recovery Board
+![Recovery Board](screenshots/recovery-board.png)
+
+### Dark Mode
+![Dark Mode](screenshots/dark-mode.png)
 
 ---
 
 ## Project Structure
 
 ```text
-├── public/                     # favicon.svg, og-image.svg, robots.txt, sitemap.xml
+Smart-Lost-Found/
+│
+├── public/
+│   ├── images/
+│   ├── favicon.svg
+│   ├── og-image.svg
+│   ├── robots.txt
+│   └── sitemap.xml
+│
+├── screenshots/
+│   ├── dashboard.png
+│   ├── lost-and-found-items.png
+│   ├── smart-match-radar.png
+│   ├── recovery-board.png
+│   └── dark-mode.png
+│
 ├── src/
-│   ├── components/             # Modular UI (Sidebar, TopBar, Overview, FilterBar, ItemCard, ItemsTable, RecoveryBoard, MatchRadar, MatchLab, Modals...)
+│   ├── components/
+│   │   ├── ConfidenceRing.jsx
+│   │   ├── DataMenu.jsx
+│   │   ├── FilterBar.jsx
+│   │   ├── ItemCard.jsx
+│   │   ├── ItemDetailModal.jsx
+│   │   ├── ItemsTable.jsx
+│   │   ├── MagicBentoGrid.jsx
+│   │   ├── MagicBentoOverview.jsx
+│   │   ├── MagicTopNav.jsx
+│   │   ├── MatchRadar.jsx
+│   │   ├── RecoverModal.jsx
+│   │   ├── RecoveryBoard.jsx
+│   │   ├── ReportModal.jsx
+│   │   └── Toast.jsx
+│   │
 │   ├── data/
-│   │   ├── knowledgeBase.js    # Synonym clusters, brand map, color families, location zones
-│   │   └── seedData.js         # Pre-loaded realistic items (including the AirPods challenge pair)
+│   │   ├── knowledgeBase.js
+│   │   └── seedData.js
+│   │
 │   ├── engine/
-│   │   └── matcher.js          # Explainable 6-factor matching engine
-│   ├── styles/                 # Design tokens (light + dark) and responsive CSS
-│   ├── utils/                  # localStorage wrapper, canvas image compressor, format helpers
-│   ├── App.jsx                 # State management & view orchestration
-│   └── main.jsx                # App entry point
+│   │   └── matcher.js
+│   │
+│   ├── styles/
+│   │   ├── app.css
+│   │   ├── magic-bento.css
+│   │   └── tokens.css
+│   │
+│   ├── utils/
+│   │   ├── format.js
+│   │   ├── image.js
+│   │   └── storage.js
+│   │
+│   ├── App.jsx
+│   └── main.jsx
+│
 ├── tests/
-│   └── matching.test.js        # Automated unit tests for the matching engine
-├── .github/workflows/deploy.yml # One-click GitHub Pages deployment
-├── netlify.toml                # Netlify SPA config
-├── vercel.json                 # Vercel SPA & security headers config
-└── index.html                  # Semantic HTML + SEO meta tags + JSON-LD
+│   └── matching.test.js
+│
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+│
+├── netlify.toml
+├── vercel.json
+├── index.html
+└── package.json
 ```
 
 ---
 
 ## Getting Started Locally
 
+Follow these steps to run the application on your local machine.
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone the Repository
+
 ```bash
-# 1. Install dependencies
+git clone https://github.com/PAVANS-07/Smart-Lost-Found.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Smart-Lost-Found
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
+```
 
-# 2. Start the development server
+### 4. Start the Development Server
+
+```bash
 npm run dev
+```
 
-# 3. Run matching engine tests
+Open the local URL displayed in your terminal to access the application.
+
+### 5. Run Matching Engine Tests
+
+```bash
 npm run test:match
+```
 
-# 4. Build for production
+### 6. Build for Production
+
+```bash
 npm run build
+```
+
+### 7. Preview Production Build
+
+```bash
 npm run preview
 ```
 
 ---
 
-## Deployment
+## Current Limitations
 
-### Option A — Vercel (Fastest)
-1. Push this repository to GitHub.
-2. Import it at [vercel.com/new](https://vercel.com/new) (Vercel auto-detects Vite + `vercel.json`).
-3. Click **Deploy**.
-
-### Option B — Netlify
-1. Push to GitHub and connect the repo on Netlify (`netlify.toml` is pre-configured).
-2. Build command: `npm run build` · Publish directory: `dist`.
-
-### Option C — GitHub Pages
-1. Push to `main` on GitHub.
-2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
-3. The included workflow `.github/workflows/deploy.yml` builds and publishes automatically.
+- Data is stored locally in the browser using `localStorage`.
+- Reports are not synchronized across different users or devices.
+- Clearing browser data may remove saved reports unless a backup is available.
+- The matching engine relies on predefined synonym mappings and deterministic scoring.
+- There is currently no server-side authentication or centralized database.
 
 ---
 
-## Interview Quick-Modification Guide
+## Future Enhancements
 
-- **Add a new synonym pair** (e.g., `"kindle"` ↔ `"e-book reader"`): Edit `CONCEPT_SYNONYMS` in `src/data/knowledgeBase.js`.
-- **Tune factor weights** (e.g., make location worth 20 pts instead of 10): Adjust the caps in `scoreMatch()` inside `src/engine/matcher.js`.
-- **Change default match threshold**: Update `useState(35)` in `src/App.jsx`.
-- **Customize theme colors**: Edit CSS variables in `src/styles/tokens.css`.
+- Backend integration using Spring Boot or Node.js.
+- Database integration using PostgreSQL or MongoDB.
+- User authentication and role-based access control.
+- Cloud-based image storage.
+- Real-time notifications for potential matches.
+- Advanced matching using machine learning.
+- Administrative dashboard for managing reports.
+- Cross-device data synchronization.
+
+---
+
+## Privacy & Data Handling
+
+Reclaim follows a browser-based data storage approach.
+
+- Application reports are stored in the user's browser.
+- No external AI APIs are required for matching.
+- Images are compressed before being stored.
+- Users can export or clear their locally stored information.
+
+Since the application currently uses browser storage, data is not automatically synchronized or protected by server-side access controls.
+
+---
+
+## Author
+
+GitHub: https://github.com/PAVANS-07/Smart-Lost-Found
+
+Live Application: https://smart-lost-found-ten.vercel.app/
