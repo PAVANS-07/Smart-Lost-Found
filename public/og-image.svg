@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F7F6F2"/>
+  <circle cx="1060" cy="120" r="240" fill="#0F766E" opacity="0.1"/>
+  <circle cx="160" cy="540" r="210" fill="#C2410C" opacity="0.08"/>
+  <rect x="86" y="102" width="68" height="68" rx="18" fill="#0F766E"/>
+  <circle cx="120" cy="136" r="20" fill="none" stroke="#fff" stroke-width="4.5"/>
+  <polygon points="120,120 127,136 120,152 113,136" fill="#fff"/>
+  <text x="174" y="148" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="800" fill="#18181B">Reclaim</text>
+  <text x="86" y="274" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" fill="#18181B">Smart Lost &amp; Found</text>
+  <text x="86" y="344" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="500" fill="#52524E">Explainable synonym, brand &amp; fuzzy matching — zero AI APIs.</text>
+  <rect x="86" y="408" width="900" height="118" rx="22" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="2"/>
+  <rect x="118" y="434" width="70" height="28" rx="14" fill="#C2410C"/>
+  <text x="153" y="453" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">LOST</text>
+  <text x="118" y="492" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#18181B">Black Apple earbuds</text>
+  <circle cx="536" cy="467" r="38" fill="#ECFDF5" stroke="#047857" stroke-width="6"/>
+  <text x="536" y="475" text-anchor="middle" font-family="monospace" font-size="21" font-weight="800" fill="#047857">84%</text>
+  <rect x="632" y="434" width="84" height="28" rx="14" fill="#0F766E"/>
+  <text x="674" y="453" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">FOUND</text>
+  <text x="632" y="492" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#18181B">Black AirPods (cafeteria)</text>
+</svg>

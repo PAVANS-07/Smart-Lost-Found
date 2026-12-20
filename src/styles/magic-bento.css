@@ -1,0 +1,869 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   React Bits — Magic Bento Inspired Interactive Shell & Grid
+   ══════════════════════════════════════════════════════════════════════════ */
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(600px circle at 18% -10%, rgba(var(--mb-glow-rgb), 0.055), transparent 60%),
+    radial-gradient(500px circle at 85% 4%, rgba(var(--mb-glow-rgb), 0.035), transparent 60%);
+  min-height: 100vh;
+}
+
+/* Minimal Magic Bento Top Navigation Bar */
+.mb-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mb-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 66px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.mb-topbar-inner {
+  max-width: var(--container);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.mb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  color: var(--ink);
+  padding: 0;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.mb-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--mb-inner-tile);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--mb-highlight);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+.mb-brand-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mb-brand-slash {
+  color: var(--ink-muted);
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+.mb-pill-nav {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--mb-inner-well);
+  border: 1px solid var(--border);
+}
+
+.mb-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.mb-pill-link:hover {
+  color: var(--ink);
+}
+
+.mb-pill-link.active {
+  background: var(--mb-inner-tile);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 var(--mb-highlight), var(--shadow-xs);
+}
+
+.mb-nav-count {
+  min-width: 19px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--mb-glow-rgb));
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mb-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mb-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.mb-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(var(--mb-glow-rgb), 0.24);
+}
+
+.mb-glow-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--mb-inner-well);
+}
+
+.mb-preset-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.mb-preset-dot:hover {
+  transform: scale(1.15);
+}
+
+.mb-preset-dot.active {
+  border-color: var(--ink);
+  transform: scale(1.12);
+}
+
+.mb-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 28px 22px 44px;
+}
+
+/* Override standard buttons slightly to fit Magic Bento monochrome-glow feel */
+.btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: var(--brand-ink);
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--mb-inner-well);
+  border-color: var(--border);
+}
+
+.btn-icon:hover:not(:disabled) {
+  background: var(--mb-inner-tile);
+  border-color: var(--border-strong);
+}
+
+/* ── Hero Intro Row ──────────────────────────────────────────────────────── */
+.mb-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.mb-hero-row h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.mb-hero-row p {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  max-width: 560px;
+}
+
+/* ── Interactive Magic Bento Grid ────────────────────────────────────────── */
+.mb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 234px;
+  gap: 14px;
+  position: relative;
+}
+
+.mb-card {
+  position: relative;
+  border-radius: var(--mb-radius);
+  background: var(--mb-card-bg);
+  border: 1px solid var(--mb-border);
+  box-shadow: inset 0 1px 0 var(--mb-highlight), var(--mb-shadow);
+  overflow: hidden;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  color: var(--ink);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: mbRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--mb-delay, 0ms);
+  will-change: transform;
+}
+
+.mb-card.mb-clickable {
+  cursor: pointer;
+}
+
+/* Cursor-reactive surface spotlight */
+.mb-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    300px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(var(--mb-glow-rgb), var(--mb-spot-alpha)),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+/* Cursor-reactive border glow spanning adjacent cards */
+.mb-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(var(--mb-glow-rgb), var(--mb-glow-alpha)),
+    transparent 62%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--mb-grid-active, 0);
+  transition: opacity 0.28s ease;
+  z-index: 3;
+}
+
+.mb-card:hover::before {
+  opacity: 1;
+}
+
+.mb-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.mb-span-2x2 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Click wave ripple */
+.mb-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    rgba(var(--mb-glow-rgb), 0.28) 0%,
+    rgba(var(--mb-glow-rgb), 0.08) 42%,
+    transparent 70%
+  );
+  width: 340px;
+  height: 340px;
+  animation: mbRipple 0.65s ease-out forwards;
+  z-index: 2;
+}
+
+/* Magic Bento Card Internals */
+.mb-metric-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mb-metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.mb-metric-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mb-metric-tag.up {
+  color: var(--match-high);
+}
+
+.mb-card-footer {
+  flex-shrink: 0;
+}
+
+.mb-card-footer h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.mb-card-footer p {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 1x1 Mini 7-bar Chart (Dashboard card style) */
+.mb-mini-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  height: 76px;
+  margin: 8px 0;
+}
+
+.mb-mini-bar {
+  width: 100%;
+  border-radius: 5px;
+  background: rgba(var(--mb-glow-rgb), 0.16);
+  transition: height 0.4s ease, background-color 0.2s ease;
+}
+
+.mb-mini-bar.peak {
+  background: rgb(var(--mb-glow-rgb));
+  box-shadow: 0 0 14px rgba(var(--mb-glow-rgb), 0.42);
+}
+
+/* 2x2 Recessed Document/Match Well (Collaboration card style) */
+.mb-well {
+  flex: 1;
+  margin: 10px 0 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--mb-inner-well);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 0;
+}
+
+.mb-match-pair-mini {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.mb-pair-tile {
+  background: var(--mb-inner-tile);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+  box-shadow: inset 0 1px 0 var(--mb-highlight);
+  min-width: 0;
+}
+
+.mb-pair-tile img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 98px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+}
+
+.mb-pair-tile strong {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mb-pair-tile span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mb-match-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* 2x2 Pipeline Card (Automation card style) */
+.mb-trigger-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--mb-inner-tile);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--mb-highlight);
+}
+
+.mb-trigger-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(var(--mb-glow-rgb), 0.1);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.mb-pipeline-well {
+  flex: 1;
+  margin: 12px 0 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--mb-inner-well);
+  border: 1px solid var(--border);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mb-pipe-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+}
+
+.mb-pipe-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.mb-pipe-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(var(--mb-glow-rgb));
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(var(--mb-glow-rgb), 0.35);
+}
+
+.mb-pipe-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.mb-pipe-sub {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.mb-pipe-weight {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* 1x1 Integration / Signal Hub Card */
+.mb-hub-grid {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+  justify-items: center;
+  margin: 6px 0 8px;
+}
+
+.mb-hub-node {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--mb-inner-well);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--ink-secondary);
+}
+
+.mb-hub-center {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--mb-inner-tile);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--mb-highlight), 0 0 22px rgba(var(--mb-glow-rgb), 0.14);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+/* 1x1 Privacy / Security Toggle Tiles */
+.mb-sec-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.mb-sec-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--mb-inner-well);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.mb-switch {
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: rgba(var(--mb-glow-rgb), 0.22);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.mb-switch > span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(var(--mb-glow-rgb));
+  box-shadow: 0 0 8px rgba(var(--mb-glow-rgb), 0.5);
+}
+
+/* Second Compact Magic Bento Row (Recent Reports Strip) */
+.mb-recent-strip {
+  margin-top: 14px;
+  border-radius: var(--mb-radius);
+  background: var(--mb-card-bg);
+  border: 1px solid var(--mb-border);
+  box-shadow: inset 0 1px 0 var(--mb-highlight), var(--mb-shadow);
+  padding: 18px 20px;
+}
+
+.mb-recent-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.mb-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--mb-inner-well);
+  border: 1px solid var(--border);
+  text-align: left;
+  color: var(--ink);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  min-width: 0;
+}
+
+.mb-recent-item:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.mb-recent-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* Cohesive Magic Bento Card Styling across Browse, Matches, Lab & Board */
+.item-card,
+.match-pair-card,
+.lab-panel,
+.filter-bar,
+.table-card,
+.kanban-card {
+  background: var(--mb-card-bg);
+  border-color: var(--mb-border);
+  box-shadow: inset 0 1px 0 var(--mb-highlight), var(--shadow-sm);
+}
+
+.item-card:hover,
+.match-pair-card:hover,
+.kanban-card:hover {
+  border-color: rgba(var(--mb-glow-rgb), 0.34);
+  box-shadow:
+    inset 0 1px 0 var(--mb-highlight),
+    0 0 28px rgba(var(--mb-glow-rgb), 0.08),
+    var(--shadow-md);
+}
+
+.card-footer {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+[data-theme='light'] .card-footer {
+  background: rgba(24, 24, 27, 0.025);
+}
+
+.modal {
+  background: var(--mb-card-bg);
+  border-color: var(--border-strong);
+}
+
+.modal-header {
+  background: var(--surface);
+}
+
+.match-pill {
+  background: rgba(12, 11, 16, 0.86);
+  color: var(--match-high);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+[data-theme='light'] .match-pill {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--found-border);
+}
+
+.keyword-chip {
+  background: rgba(var(--mb-glow-rgb), 0.09);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.conflict-chip {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.mb-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding: 20px 22px 28px;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+.mb-footer-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@keyframes mbRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mbRipple {
+  to {
+    transform: translate(-50%, -50%) scale(1.65);
+    opacity: 0;
+  }
+}
+
+/* ── Responsive Magic Bento ──────────────────────────────────────────────── */
+@media (max-width: 1020px) {
+  .mb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mb-recent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mb-glow-presets {
+    display: none;
+  }
+
+  .mb-pill-link {
+    padding: 6px 10px;
+    font-size: 0.79rem;
+  }
+
+  .mb-topbar-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mb-cta-btn {
+    padding: 0 11px;
+  }
+
+  .mb-cta-btn .btn-report-label {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .mb-topbar {
+    height: auto;
+    padding: 10px 0;
+  }
+
+  .mb-topbar-inner {
+    flex-wrap: wrap;
+    padding: 0 14px;
+  }
+
+  .mb-pill-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: space-between;
+  }
+
+  .mb-pill-link {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .mb-main {
+    padding: 18px 14px 36px;
+  }
+
+  .mb-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .mb-span-2x2 {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .mb-match-pair-mini {
+    grid-template-columns: 1fr;
+  }
+
+  .mb-recent-grid {
+    grid-template-columns: 1fr;
+  }
+}

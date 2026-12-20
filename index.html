@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Reclaim — Smart Lost &amp; Found System</title>
+    <meta
+      name="description"
+      content="Report and recover lost belongings with Reclaim — a smart, privacy-first Lost &amp; Found web app featuring explainable client-side synonym and fuzzy matching, match confidence scores, and browser local storage."
+    />
+    <meta
+      name="keywords"
+      content="lost and found, smart lost and found, recover lost items, item matching system, AirPods lost and found, campus lost and found"
+    />
+    <meta name="author" content="Reclaim Lost & Found" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0A090D" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Reclaim — Smart Lost &amp; Found System" />
+    <meta
+      property="og:description"
+      content="Automatically match lost &amp; found items using explainable synonym, brand, fuzzy, color, location, and date scoring — no external AI APIs required."
+    />
+    <meta property="og:image" content="./og-image.svg" />
+    <meta property="og:site_name" content="Reclaim" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Reclaim — Smart Lost &amp; Found System" />
+    <meta
+      name="twitter:description"
+      content="Report lost &amp; found belongings with photos, search smartly, and see transparent match confidence percentages."
+    />
+    <meta name="twitter:image" content="./og-image.svg" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Fonts (with crisp system fallbacks for offline use) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Reclaim — Smart Lost & Found System",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "description": "A smart Lost and Found web application that matches lost and found reports locally using synonym dictionaries, brand inference, fuzzy edit distance, color families, location zones, and date proximity.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
