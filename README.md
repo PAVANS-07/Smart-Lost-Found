@@ -97,25 +97,7 @@ npm run build
 npm run preview
 ```
 
----
 
-## Deployment
-
-### Option A — Vercel (Fastest)
-1. Push this repository to GitHub.
-2. Import it at [vercel.com/new](https://vercel.com/new) (Vercel auto-detects Vite + `vercel.json`).
-3. Click **Deploy**.
-
-### Option B — Netlify
-1. Push to GitHub and connect the repo on Netlify (`netlify.toml` is pre-configured).
-2. Build command: `npm run build` · Publish directory: `dist`.
-
-### Option C — GitHub Pages
-1. Push to `main` on GitHub.
-2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
-3. The included workflow `.github/workflows/deploy.yml` builds and publishes automatically.
-
----
 
 ## Interview Quick-Modification Guide
 
