@@ -2,7 +2,7 @@
 
 A responsive, privacy-first **Smart Lost & Found** web application built for the **LVI Holdings IT Internship** technical assignment. It helps people report lost and found belongings, search smartly, discover likely matches automatically **without any external AI APIs**, and mark items as recovered — with all data persisted in browser `localStorage`.
 
-> **Live Demo:** https://pavans-07.github.io/Smart-Lost-Found/ *(enable GitHub Pages → Source: GitHub Actions, or import on Vercel/Netlify)*
+> **Live Demo:** https://smart-lost-found-ten.vercel.app/
 > **GitHub Repo:** https://github.com/PAVANS-07/Smart-Lost-Found
 
 ---
