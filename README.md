@@ -98,10 +98,3 @@ npm run preview
 ```
 
 
-
-## Interview Quick-Modification Guide
-
-- **Add a new synonym pair** (e.g., `"kindle"` ↔ `"e-book reader"`): Edit `CONCEPT_SYNONYMS` in `src/data/knowledgeBase.js`.
-- **Tune factor weights** (e.g., make location worth 20 pts instead of 10): Adjust the caps in `scoreMatch()` inside `src/engine/matcher.js`.
-- **Change default match threshold**: Update `useState(35)` in `src/App.jsx`.
-- **Customize theme colors**: Edit CSS variables in `src/styles/tokens.css`.
